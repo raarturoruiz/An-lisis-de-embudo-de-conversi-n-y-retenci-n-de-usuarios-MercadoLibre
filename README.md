@@ -1,29 +1,44 @@
 # Análisis de embudo de conversión y retención | MercadoLibre
+**Conversion Funnel & User Retention Analysis**
 
-Este repositorio reúne las consultas SQL recuperadas del proyecto académico desarrollado en TripleTen.
+## Descripción del proyecto | Project Overview
 
-## Contenido
+Análisis de comportamiento de usuarios de MercadoLibre mediante SQL, enfocado en identificar patrones de conversión, retención y diferencias entre países.
 
-- `sql/01_data_exploration.sql`: exploración inicial de la tabla de retención.
-- `sql/02_funnel_events.sql`: identificación de eventos del embudo.
-- `sql/03_funnel_user_counts.sql`: conteo de usuarios por etapa.
-- `sql/04_funnel_conversion.sql`: conversión acumulada respecto a `first_visit`.
-- `sql/05_conversion_by_country.sql`: conversión acumulada segmentada por país.
-- `sql/06_retention_by_country.sql`: conteo de usuarios activos por país y umbral de días.
-- `sql/07_cohort_assignment.sql`: asignación de cohortes mensuales.
-- `sql/08_cohort_retention.sql`: cálculo de retención por cohorte.
+## Herramientas | Tools
+- SQL
+- PostgreSQL
+- CTEs y funciones de agregación
+- Análisis de cohortes
 
-## Herramientas
+## Análisis realizado | Analysis
 
-SQL, CTEs, LEFT JOIN, GROUP BY, CASE WHEN, COUNT DISTINCT, MIN, DATE_TRUNC, TO_CHAR, NULLIF y ROUND.
+- Exploración y comprensión de los datos.
+- Construcción del embudo de conversión.
+- Comparación de conversiones por país.
+- Análisis de retención de usuarios.
+- Segmentación por cohortes de registro.
 
-## Consideraciones metodológicas
+## Hallazgos principales | Key Findings
 
-- Las tasas del embudo usan `first_visit` como denominador; no son tasas entre etapas consecutivas.
-- Las consultas del embudo identifican presencia de usuarios en eventos, pero no verifican el orden cronológico de esos eventos.
-- Las condiciones `day_after_signup >= 7`, `>= 14`, etc. identifican actividad desde esos umbrales en adelante; no necesariamente actividad en el día exacto.
-- Antes de interpretar porcentajes de cohortes, conviene validar que el denominador incluya a todos los usuarios elegibles y que cada cohorte haya tenido suficiente tiempo de observación.
+- La conversión a `select_item` fue de 76.90%, tomando `first_visit` como referencia.
+- La conversión a `add_to_cart` fue de 11.01%.
+- México presentó una retención D14 de 55.8%.
+- Se observaron diferencias de retención entre países y cohortes.
 
-## Nota sobre los datos
+## Consultas SQL | SQL Queries
 
-Los archivos contienen consultas SQL, no los datos originales. Para ejecutarlas se requiere acceso a las tablas `mercadolibre_funnel` y `mercadolibre_retention` en el entorno correspondiente.
+| Archivo | Análisis |
+|---|---|
+| `01_data_exploration.sql` | Exploración de datos |
+| `02_funnel_events.sql` | Identificación de eventos |
+| `03_funnel_user_counts.sql` | Usuarios por etapa |
+| `04_funnel_conversion.sql` | Conversión general |
+| `05_conversion_by_country.sql` | Conversión por país |
+| `06_retention_by_country.sql` | Retención por país |
+| `07_cohort_assignment.sql` | Asignación de cohortes |
+| `08_cohort_retention.sql` | Retención por cohortes |
+
+## Conclusión | Conclusion
+
+El análisis permitió examinar el recorrido de los usuarios, identificar diferencias de conversión y explorar patrones de retención. El proyecto demuestra el uso de SQL para transformar datos de comportamiento en información útil para el análisis de negocio.
